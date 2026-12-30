@@ -1,6 +1,6 @@
 # Kidney RNA changes after blood flow returns
 
-An early RNA contrast recurred. Its association with dialysis is uncertain.
+The early RNA contrast recurred in two cohorts. The dialysis odds ratio of 0.635 (95% CI 0.365–1.069) is compatible with both the planned target of two thirds and no association.
 
 [Interactive article](https://synthoryai.github.io/kidney-reperfusion-rna/) · [Methods and decisions](METHODS.md) · [Full verification runs](https://github.com/synthoryai/kidney-reperfusion-rna/actions/workflows/verify.yml) · [CSV](docs/estimates.csv) · [JSON](docs/evidence.json)
 

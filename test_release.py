@@ -80,3 +80,36 @@ class CheckRelease(unittest.TestCase):
             self.assertEqual(len(set(url for _,url in self.meta["refs"])),len(self.meta["refs"]))
             for i in range(len(self.meta["figures"])):
                 self.assertEqual(page.count(f'id="figure{i}"'),1)
+
+    def test_decision_markers(self):
+        from build_page import panel
+        import re
+        def tracks(fig):
+            rendered = panel(self.expected, fig, 0)
+            return re.findall(r'<div class="track" aria-hidden="true">(.*?)</div>', rendered)
+
+        figure = self.meta['figures'][0]
+        rows = tracks(figure)
+        counts = [row.count('class="target"') for row in rows]
+        self.assertEqual(counts, [1, 1, 0])
+        self.assertEqual([row.count('class="target"') for row in tracks(
+            dict(figure, rows=list(reversed(figure["rows"]))))], counts[::-1])
+        with self.assertRaises(ValueError):
+            tracks(dict(figure, threshold_rows=["missing"]))
+        from math import log2
+        fig = self.meta["figures"][1]
+        odds = tracks(fig)
+        self.assertEqual([r.count('class="null"') for r in odds], [1, 1])
+        self.assertEqual([r.count('class="target"') for r in odds], [1, 0])
+        for row in odds:
+            self.assertNotIn('class="zero"', row)
+        def x(row, name):
+            return float(re.search('class="'+name+'" style="left:([.0-9]+)%', row)[1])
+        # The release spans 1/4 to 2. Each doubling occupies one third.
+        for row, fit in zip(odds, (self.expected["clinical"]["adjusted"],
+                                   self.expected["clinical"]["sensitivity"]["unadjusted"])):
+            self.assertAlmostEqual(x(row, "null"), 200/3, delta=.00001)
+            self.assertAlmostEqual(x(row, "point"), (log2(fit["odds_ratio"])+2)*100/3, delta=.00001)
+            self.assertAlmostEqual(x(row, "interval"), (log2(fit["lower_95"])+2)*100/3, delta=.00001)
+        self.assertAlmostEqual(x(odds[0], "target"), (log2(2/3)+2)*100/3, delta=.00001)
+        self.assertIn('log scale', panel(self.expected, fig, 1))

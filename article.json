@@ -7,7 +7,7 @@
   "scope": "The molecular and clinical studies have separate decisions. The run rebuilds perioperative pairs, expression scores and a donor-category-adjusted Firth analysis. It preserves the original substitution of NCBI counts for the ambiguous Glasgow count files.",
   "next": "Repeat with matched biopsy timing and a donor identifier linking kidneys from the same organ donor. A separate clinical test should control for dialysis practice.",
   "field": "Transplant nephrology · Prognosis",
-  "lead": "An early RNA contrast recurred. Its association with dialysis is uncertain.",
+  "lead": "The early RNA contrast recurred in two cohorts. The dialysis odds ratio of 0.635 (95% CI 0.365–1.069) is compatible with both the planned target of two thirds and no association.",
   "question": "Do stress-feedback transcripts rise more than injury markers during kidney reperfusion, and is the contrast associated with dialysis within one week?",
   "method": "We compared within-graft changes in DUSP1, ZFP36, NFKBIA and TNFAIP3 with HAVCR1 and LCN2. The molecular tests used 21 Glasgow and 41 Leuven grafts. The Groningen analysis used 96 grafts and adjusted for donor category. Glasgow had 22 complete metadata pairs. One lacked a post-reperfusion count library, leaving 21 for analysis.",
   "results": "The average change in four stress-response transcripts exceeded the change in two injury markers by +1.975 and +2.475 log₂ units in 21 Glasgow and 41 Leuven graft pairs. Both lower 95% bounds cleared +0.50. In Groningen, 45 of 96 recipients had delayed graft function. The adjusted odds ratio per SD was 0.635 (95% CI 0.365–1.069).",
@@ -79,13 +79,17 @@
         ]
       ],
       "threshold": 0.5,
-      "threshold_label": "Molecular margin"
+      "threshold_label": "Molecular margin",
+      "threshold_rows": [
+        "GSE90861/difference/mean",
+        "GSE126805/difference/mean"
+      ]
     },
     {
       "tab": "Dialysis",
       "title": "Dialysis in the first week",
-      "caption": "Groningen, 45 events among 96 grafts. Firth profile 95% intervals per SD higher RNA score. The adjusted estimate was primary for this clinical question. The target was two thirds.",
-      "axis": "Odds ratio",
+      "caption": "Groningen, 45 events among 96 grafts. Odds ratios per SD higher RNA score with 95% Firth profile intervals. The adjusted interval includes both the target of 2/3 and the null of 1. The unadjusted row is a sensitivity check.",
+      "axis": "Odds ratio on a log scale",
       "digits": 3,
       "rows": [
         [
@@ -101,10 +105,14 @@
           "clinical/sensitivity/unadjusted/upper_95"
         ]
       ],
-      "threshold": 1,
-      "threshold_label": "No association"
+      "threshold_label": "Planned target for the adjusted analysis",
+      "scale": "log",
+      "threshold_rows": [
+        "clinical/adjusted/odds_ratio"
+      ],
+      "threshold_path": "clinical/meaningful_or_threshold"
     }
   ],
-  "absolute": 1e-8,
+  "absolute": 1e-08,
   "relative": 0
 }
