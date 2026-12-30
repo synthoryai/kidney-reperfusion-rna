@@ -1,0 +1,37 @@
+{
+  "GSE90861_series_matrix.txt.gz": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE90nnn/GSE90861/matrix/GSE90861_series_matrix.txt.gz",
+    "bytes": 4277,
+    "sha256": "7c39a8ded8b5fdb557b578ebb7eaa85855eff7ef553503aee0facfa4cbdf995b"
+  },
+  "GSE126805_series_matrix.txt.gz": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126805/matrix/GSE126805_series_matrix.txt.gz",
+    "bytes": 6945,
+    "sha256": "026598fa31d7b1e54a7c4e0ab2f572152f2972fac82d959994ebdbea0ea1ac43"
+  },
+  "GSE126805_all.gene_counts.txt.gz": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126805/suppl/GSE126805_all.gene_counts.txt.gz",
+    "bytes": 7498943,
+    "sha256": "91683e6f99fd200665fdd4be064c4bb3f2d0730715a832f4c9ba499fa45dc134"
+  },
+  "Human.GRCh38.p13.annot.tsv.gz": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/rnaseq_counts/annot/Human.GRCh38.p13.annot.tsv.gz",
+    "bytes": 4417321,
+    "sha256": "a0b6ff49b0851334c709edbd52ae9c80ae998d66d9a30185de364ffb4a59efea"
+  },
+  "GSE90861_raw_counts_GRCh38.p13_NCBI.tsv.gz": {
+    "url": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE90861&format=file&file=GSE90861_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+    "bytes": 2203670,
+    "sha256": "ae4549f768ab36742349aa622fe56442ebdfbf37bb1edaae81a8e9ec4d026db4"
+  },
+  "GSE43974_paired_analyses_DBD_DCD_Living.xls.gz": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE43nnn/GSE43974/suppl/GSE43974_paired_analyses_DBD_DCD_Living.xls.gz",
+    "bytes": 6498,
+    "sha256": "db2801673d60490135d2e4cc7fa42a9433e7b2135ba998713827ad765f793504"
+  },
+  "GSE43974_series_matrix.txt.gz": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE43nnn/GSE43974/matrix/GSE43974_series_matrix.txt.gz",
+    "bytes": 125582693,
+    "sha256": "93e349de6b3ad1771af4c51d4bbac842be0adf977bc9e8132e8eac4b3547798b"
+  }
+}
